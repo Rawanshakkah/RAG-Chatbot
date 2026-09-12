@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Course RAG System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="header-top">
+
+                <div class="logo-section">
+
+                    <img src="{{ url_for('static', filename='images/python-course-rag-logo.png') }}"
+                        alt="Python Course Logo" class="course-logo">
+
+                    <div class="header-title">
+
+                        <h1>Python Course RAG System</h1>
+
+                        <p>
+                            Intelligent Q&A for Python Course Materials
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="partner-logos">
+
+                    <img src="{{ url_for('static', filename='images/dot_jordan.png') }}" alt="DOT Jordan"
+                        class="partner-logo" title="DOT Jordan - Digital Opportunity Trust">
+
+                    <img src="{{ url_for('static', filename='images/moee.png') }}" alt="Ministry of Digital Economy"
+                        class="partner-logo" title="Ministry of Digital Economy">
+
+                    <img src="{{ url_for('static', filename='images/unicef.png') }}" alt="UNICEF" class="partner-logo"
+                        title="UNICEF">
+
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button id="clear-chat" class="clear-button">
+
+                    <i class="fas fa-trash-alt"></i>
+
+                    Clear Chat
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Navigation Tabs -->
+
+        <nav class="tabs-nav">
+
+            <button class="tab-button active" data-tab="chat">
+
+                <i class="fas fa-comment-dots"></i>
+
+                Chat
+
+            </button>
+
+
+            <button class="tab-button" data-tab="course">
+
+                <i class="fas fa-book"></i>
+
+                Course Info
+
+            </button>
+
+
+            <button class="tab-button" data-tab="team">
+
+                <i class="fas fa-users"></i>
+
+                Team
+
+            </button>
+
+
+            <button class="tab-button" data-tab="stats">
+
+                <i class="fas fa-chart-bar"></i>
+
+                Statistics
+
+            </button>
+
+        </nav>
+
+
+        <!-- Main Content -->
+
+        <div class="main-content">
+
+
+            <!-- ================= CHAT TAB ================= -->
+
+            <div class="tab-content active" id="tab-chat">
+
+                <div class="chat-wrapper">
+
+
+                    <div id="chat-container" class="chat-container">
+
+
+                        <div class="message assistant-message welcome-message">
+
+                            <div class="message-avatar">
+
+                                <i class="fas fa-robot"></i>
+
+                            </div>
+
+
+                            <div class="message-content">
+
+                                <div class="message-name">
+
+                                    Python Course Assistant
+
+                                </div>
+
+
+                                <div class="message-text">
+
+                                    <h2>
+                                        👋 Welcome! | أهلاً وسهلاً!
+                                    </h2>
+
+
+                                    <p>
+                                        I'm your AI assistant for the Python course.
+                                        I can help you with:
+                                    </p>
+
+
+                                    <p style="direction: rtl; text-align: right;">
+
+                                        أنا مساعدك الذكي لدورة بايثون.
+                                        يمكنني مساعدتك في:
+
+                                    </p>
+
+
+                                    <ul>
+
+                                        <li>
+                                            📖 Understanding course concepts |
+                                            فهم مفاهيم الدورة
+                                        </li>
+
+                                        <li>
+                                            💻 Code examples and explanations |
+                                            أمثلة وشرح للأكواد
+                                        </li>
+
+                                        <li>
+                                            🔍 Finding specific information |
+                                            إيجاد معلومات محددة
+                                        </li>
+
+                                        <li>
+                                            📚 Navigating course materials |
+                                            التنقل في مواد الدورة
+                                        </li>
+
+                                    </ul>
+
+
+                                    <br>
+
+
+                                    <p>
+
+                                        <strong>Get started:</strong>
+                                        Ask any question or choose one of the
+                                        suggested questions below.
+
+                                    </p>
+
+
+                                    <p style="direction: rtl; text-align: right;">
+
+                                        <strong>ابدأ الآن:</strong>
+                                        اسأل أي سؤال أو اختر أحد الأسئلة
+                                        المقترحة أدناه.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <footer class="input-area">
+
+
+                        <!-- English Suggested Questions -->
+
+                        <div class="suggested-questions" id="suggested-questions-en">
+
+                            <div class="suggested-title">
+
+                                <i class="fas fa-lightbulb"></i>
+
+                                Suggested Questions (English)
+
+                                <button class="toggle-btn" data-target="en">
+
+                                    <i class="fas fa-chevron-down"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="suggested-buttons" id="en-questions">
+
+                                <button class="suggested-btn"
+                                    data-question="What is Object-Oriented Programming (OOP)?">
+
+                                    🧩 What is OOP?
+
+                                </button>
+
+
+                                <button class="suggested-btn"
+                                    data-question="What is the difference between a Class and an Object?">
+
+                                    🎯 Class vs Object
+
+                                </button>
+
+
+                                <button class="suggested-btn" data-question="What are the main data types in Python?">
+
+                                    📊 Python Data Types
+
+                                </button>
+
+
+                                <button class="suggested-btn" data-question="What is the course roadmap?">
+
+                                    🗺️ Course Roadmap
+
+                                </button>
+
+
+                                <button class="suggested-btn" data-question="What is Flask and how does it work?">
+
+                                    🌐 What is Flask?
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Arabic Suggested Questions -->
+
+                        <div class="suggested-questions suggested-ar" id="suggested-questions-ar">
+
+                            <div class="suggested-title">
+
+                                <i class="fas fa-lightbulb"></i>
+
+                                الأسئلة المقترحة (عربي)
+
+                                <button class="toggle-btn" data-target="ar">
+
+                                    <i class="fas fa-chevron-down"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="suggested-buttons" id="ar-questions">
+
+                                <button class="suggested-btn" data-question="ما هو مفهوم البرمجة كائنية التوجه OOP؟">
+
+                                    🧩 ما هو OOP؟
+
+                                </button>
+
+
+                                <button class="suggested-btn"
+                                    data-question="ما الفرق بين الـ Class والـ Object في بايثون؟">
+
+                                    🎯 Class مقابل Object
+
+                                </button>
+
+
+                                <button class="suggested-btn" data-question="ما هي أنواع البيانات الرئيسية في بايثون؟">
+
+                                    📊 أنواع البيانات
+
+                                </button>
+
+
+                                <button class="suggested-btn" data-question="ما هو مخطط سير دورة بايثون؟">
+
+                                    🗺️ مخطط الدورة
+
+                                </button>
+
+
+                                <button class="suggested-btn" data-question="ما هو Flask وكيف يعمل؟">
+
+                                    🌐 ما هو Flask؟
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <form id="chat-form">
+
+                            <div class="input-wrapper">
+
+                                <input type="text" id="user-input" placeholder="Ask a question... | اكتب سؤالك هنا..."
+                                    autocomplete="off" required>
+
+
+                                <button type="submit" id="send-button">
+
+                                    <i class="fas fa-paper-plane"></i>
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+
+                        <div class="input-footer">
+
+                            <span class="disclaimer">
+
+                                <i class="fas fa-info-circle"></i>
+
+                                Answers based on provided Python course materials
+
+                            </span>
+
+
+                            <span class="message-count" id="message-count">
+
+                                0 messages
+
+                            </span>
+
+                        </div>
+
+                    </footer>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= COURSE TAB ================= -->
+
+            <div class="tab-content" id="tab-course">
+
+                <div class="info-container">
+
+                    <h2>
+                        <i class="fas fa-book"></i>
+                        Course Information
+                    </h2>
+
+
+                    <!-- Course Roadmap Image -->
+
+                    <div class="info-card roadmap-card">
+
+                        <h3>🗺️ Course Roadmap</h3>
+
+                        <p>
+                            The complete learning path from fundamentals to advanced AI
+                        </p>
+
+                        <div class="roadmap-image-container">
+
+                            <img src="{{ url_for('static', filename='images/course_roadmap.png') }}"
+                                alt="Python Course Roadmap" class="roadmap-image">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            📘 Python Programming Basics
+                        </h3>
+
+
+                        <p>
+                            A comprehensive course to learn Python programming
+                            from scratch to professional level
+                        </p>
+
+
+                        <div class="info-grid">
+
+                            <div class="info-item">
+
+                                <span class="info-label">
+                                    📅 Duration
+                                </span>
+
+                                <span class="info-value">
+                                    6 Weeks
+                                </span>
+
+                            </div>
+
+
+                            <div class="info-item">
+
+                                <span class="info-label">
+                                    🎯 Target Audience
+                                </span>
+
+                                <span class="info-value">
+                                    Beginners in Programming
+                                </span>
+
+                            </div>
+
+
+                            <div class="info-item">
+
+                                <span class="info-label">
+                                    🏛️ Provider
+                                </span>
+
+                                <span class="info-value">
+                                    DOT Jordan
+                                </span>
+
+                            </div>
+
+
+                            <div class="info-item">
+
+                                <span class="info-label">
+                                    🤝 Partners
+                                </span>
+
+                                <span class="info-value">
+                                    Ministry of Digital Economy, UNICEF
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            📚 Course Topics
+                        </h3>
+
+
+                        <ul>
+
+                            <li>
+                                Programming Fundamentals
+                            </li>
+
+                            <li>
+                                Python Basics
+                            </li>
+
+                            <li>
+                                Version Control (Git & GitHub)
+                            </li>
+
+                            <li>
+                                Mini-E-commerce Project
+                            </li>
+
+                            <li>
+                                Object-Oriented Programming (OOP)
+                            </li>
+
+                            <li>
+                                Files & Database
+                            </li>
+
+                            <li>
+                                Graphics & Desktop Applications (Tkinter)
+                            </li>
+
+                            <li>
+                                Dynamic Web Applications (Flask)
+                            </li>
+
+                            <li>
+                                Data Analysis
+                            </li>
+
+                            <li>
+                                Advanced Data & AI
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <div class="quick-topics-card">
+
+                        <h3>
+                            ⚡ Quick Topics
+                        </h3>
+
+
+                        <div class="quick-topics-grid">
+
+                            <span class="quick-topic-tag">
+                                Introduction to Programming
+                            </span>
+
+                            <span class="quick-topic-tag">
+                                Variables and Data Types
+                            </span>
+
+                            <span class="quick-topic-tag">
+                                Conditional Statements
+                            </span>
+
+                            <span class="quick-topic-tag">
+                                Functions
+                            </span>
+
+                            <span class="quick-topic-tag">
+                                Loops
+                            </span>
+
+                            <span class="quick-topic-tag">
+                                Core Libraries
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= TEAM TAB ================= -->
+
+            <div class="tab-content" id="tab-team">
+
+                <div class="info-container">
+
+                    <h2>
+                        <i class="fas fa-users"></i>
+                        Team
+                    </h2>
+
+
+                    <div id="team-info-content">
+
+
+                        <!-- ========== ABOUT DOT JORDAN ========== -->
+
+                        <div class="about-partner-card">
+
+                            <div class="about-partner-header">
+
+                                <img src="{{ url_for('static', filename='images/dot_jordan.png') }}" alt="DOT Jordan"
+                                    class="about-partner-logo">
+
+                                <div>
+
+                                    <h3>About DOT Jordan</h3>
+
+                                    <p class="about-partner-subtitle">
+                                        Digital Opportunity Trust — Youth-Led Social Innovation
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="about-partner-body">
+
+                                <p>
+
+                                    <strong>DOT (Digital Opportunity Trust)</strong> is a
+                                    youth-led movement of daring social innovators who have
+                                    the tools, knowledge, and networks to create opportunities
+                                    and transform their own communities.
+
+                                </p>
+
+
+                                <p>
+
+                                    DOT supports youth to become innovators and leaders,
+                                    and to create and apply digital solutions that have
+                                    positive impact in their communities. In partnership
+                                    with the <strong>Ministry of Digital Economy</strong>
+                                    and <strong>UNICEF</strong>, DOT Jordan provides this
+                                    Python programming course to empower youth with digital
+                                    literacy and 21st-century skills.
+
+                                </p>
+
+
+                                <p>
+
+                                    <strong>Established in 2003</strong>, DOT Jordan
+                                    introduced youth-led technology training programs within
+                                    the Jordan Education Initiative. In 2016, new social
+                                    innovation and youth leadership programs were launched
+                                    in partnership with <strong>Global Affairs Canada</strong>
+                                    and Jordan's <strong>Ministry of Information and
+                                        Communications Technology</strong>.
+
+                                </p>
+
+
+                                <div class="about-partner-values">
+
+                                    <h4>Our Core Values</h4>
+
+                                    <div class="about-values-grid">
+
+                                        <div class="about-value">
+
+                                            <i class="fas fa-users"></i>
+
+                                            <span>
+
+                                                <strong>Youth-Led</strong><br>
+                                                We believe in the power and potential of young people
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="about-value">
+
+                                            <i class="fas fa-laptop-code"></i>
+
+                                            <span>
+
+                                                <strong>Digital</strong><br>
+                                                Locally relevant digital technology for social impact
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="about-value">
+
+                                            <i class="fas fa-balance-scale"></i>
+
+                                            <span>
+
+                                                <strong>Inclusive</strong><br>
+                                                We bridge gender and social barriers
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="about-value">
+
+                                            <i class="fas fa-map-marker-alt"></i>
+
+                                            <span>
+
+                                                <strong>Local</strong><br>
+                                                We support local innovators and communities
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="about-value">
+
+                                            <i class="fas fa-eye"></i>
+
+                                            <span>
+
+                                                <strong>Open</strong><br>
+                                                We are clear and transparent about our work
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="about-value">
+
+                                            <i class="fas fa-handshake"></i>
+
+                                            <span>
+
+                                                <strong>Collaborative</strong><br>
+                                                We collaborate across sectors and geographies
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="about-partner-stats">
+
+                                    <div class="about-stat">
+
+                                        <i class="fas fa-bullseye"></i>
+
+                                        <span>
+
+                                            <strong>Our Vision</strong><br>
+                                            All underserved young women and men realizing
+                                            their potential in an inclusive digital economy
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="about-stat">
+
+                                        <i class="fas fa-rocket"></i>
+
+                                        <span>
+
+                                            <strong>Our Mission</strong><br>
+                                            Mobilize and inspire underserved young people
+                                            with digital literacy and 21st-century skills
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="about-stat">
+
+                                        <i class="fas fa-calendar-alt"></i>
+
+                                        <span>
+
+                                            <strong>Since 2003</strong><br>
+                                            Over 20 years empowering Jordanian youth
+                                            through digital innovation
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ========== PROJECT SUPERVISOR ========== -->
+
+                        <div class="team-card supervisor-card">
+
+                            <h3>
+                                👨‍🏫 Project Supervisor
+                            </h3>
+
+
+                            <div class="supervisor-info">
+
+                                <h4>
+                                    Eng. Fares Al-Shamali
+                                </h4>
+
+                                <p>
+                                    Project Supervisor
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ========== PROJECT DEVELOPER ========== -->
+
+                        <div class="team-card">
+
+                            <h3>
+                                👩‍💻 Project Developer
+                            </h3>
+
+
+                            <div class="team-members-grid">
+
+                                <div class="team-member-card">
+
+                                    <div class="member-avatar">
+
+                                        <i class="fas fa-user-circle"></i>
+
+                                    </div>
+
+
+                                    <h4>
+                                        Eng. Rawan Shaqaqha
+                                    </h4>
+
+
+                                    <p>
+                                        Project Developer & Implementer
+                                    </p>
+
+
+                                    <span class="member-role">
+                                        Developer
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= STATISTICS TAB ================= -->
+
+            <div class="tab-content" id="tab-stats">
+
+                <div class="info-container">
+
+                    <h2>
+                        <i class="fas fa-chart-bar"></i>
+                        System Statistics
+                    </h2>
+
+
+                    <div class="stats-container">
+
+                        <div class="stats-grid">
+
+
+                            <div class="stat-item">
+
+                                <span class="stat-label">
+                                    📄 Documents
+                                </span>
+
+                                <span class="stat-value" id="doc-count">
+                                    0
+                                </span>
+
+                            </div>
+
+
+                            <div class="stat-item">
+
+                                <span class="stat-label">
+                                    🧩 Chunks
+                                </span>
+
+                                <span class="stat-value" id="chunk-count">
+                                    0
+                                </span>
+
+                            </div>
+
+
+                            <div class="stat-item">
+
+                                <span class="stat-label">
+                                    ❓ Questions
+                                </span>
+
+                                <span class="stat-value" id="question-count">
+                                    0
+                                </span>
+
+                            </div>
+
+
+                            <div class="stat-item">
+
+                                <span class="stat-label">
+                                    📊 Status
+                                </span>
+
+                                <span class="stat-value" id="system-status">
+
+                                    <i class="fas fa-circle" style="color: #4CAF50; font-size: 12px;"></i>
+
+                                    Online
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="upload-section">
+
+                            <h3>
+                                <i class="fas fa-upload"></i>
+                                Upload Files
+                            </h3>
+
+
+                            <div class="upload-area" id="upload-area">
+
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+
+
+                                <p>
+                                    Drop files here or click to browse
+                                </p>
+
+
+                                <small>
+                                    Supported: PDF, TXT, MD
+                                </small>
+
+
+                                <input type="file" id="file-input" multiple accept=".pdf,.txt,.md" hidden>
+
+
+                                <button id="upload-btn" class="upload-btn">
+
+                                    <i class="fas fa-plus"></i>
+
+                                    Select Files
+
+                                </button>
+
+                            </div>
+
+
+                            <div id="upload-progress" class="upload-progress" style="display: none;">
+
+                                <div class="progress-bar">
+
+                                    <div class="progress-fill" id="progress-fill"></div>
+
+                                </div>
+
+
+                                <span id="upload-status">
+                                    Processing...
+                                </span>
+
+                            </div>
+
+
+                            <div id="uploaded-files" class="uploaded-files"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <p>
+                    © 2026 Python Course RAG System - All Rights Reserved
+                </p>
+
+                <p>
+                    Supervised by: Eng. Fares Al-Shamali |
+                    Developed by: Eng. Rawan Shaqaqha
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+</body>
+
+</html>
